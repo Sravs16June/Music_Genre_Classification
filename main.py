@@ -7,9 +7,6 @@ from lyrics_processor import LyricsProcessor
 from image_processor import ImageProcessor
 
 
-# -------------------------
-# Initialize Models
-# -------------------------
 
 audio_model = AudioProcessor()
 
@@ -20,9 +17,6 @@ lyrics_model = LyricsProcessor()
 image_model = ImageProcessor()
 
 
-# -------------------------
-# Visualization
-# -------------------------
 
 def plot_results(
     genre,
@@ -80,12 +74,9 @@ def plot_results(
     return fig
 
 
-# -------------------------
-# UI
-# -------------------------
 
 st.title(
-    "🎵 AI Music Analyzer"
+    " AI Music Analyzer"
 )
 
 st.write(
@@ -122,9 +113,6 @@ sentiment = None
 cover_result = None
 
 
-# -------------------------
-# Audio Prediction
-# -------------------------
 
 if audio:
 
@@ -158,7 +146,7 @@ if audio:
         )
 
         st.success(
-            f"🎵 Genre: {genre}"
+            f" Genre: {genre}"
         )
 
         st.info(
@@ -172,9 +160,6 @@ if audio:
         )
 
 
-# -------------------------
-# Lyrics Analysis
-# -------------------------
 
 if lyrics:
 
@@ -196,7 +181,7 @@ if lyrics:
         )
 
         st.success(
-            f"📝 Sentiment: {sentiment}"
+            f" Sentiment: {sentiment}"
         )
 
     except Exception as e:
@@ -206,9 +191,6 @@ if lyrics:
         )
 
 
-# -------------------------
-# Cover Classification
-# -------------------------
 
 if cover:
 
@@ -236,7 +218,7 @@ if cover:
         )
 
         st.success(
-            f"🖼 Cover Style: {cover_result}"
+            f" Cover Style: {cover_result}"
         )
 
     except Exception as e:
@@ -246,9 +228,6 @@ if cover:
         )
 
 
-# -------------------------
-# Dashboard
-# -------------------------
 
 if (
     genre
@@ -257,7 +236,7 @@ if (
 ):
 
     st.subheader(
-        "📊 Final Dashboard"
+        " Final Dashboard"
     )
 
     chart = plot_results(
