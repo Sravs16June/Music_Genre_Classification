@@ -8,13 +8,11 @@ class AudioProcessor:
 
         try:
 
-            # Load audio
             y, sr = librosa.load(
                 audio_path,
                 duration=30
             )
 
-            # MFCC (20)
             mfcc = np.mean(
                 librosa.feature.mfcc(
                     y=y,
@@ -24,7 +22,6 @@ class AudioProcessor:
                 axis=1
             )
 
-            # Chroma (12)
             chroma = np.mean(
                 librosa.feature.chroma_stft(
                     y=y,
@@ -33,7 +30,6 @@ class AudioProcessor:
                 axis=1
             )
 
-            # Tempo → convert to float
             tempo, _ = librosa.beat.beat_track(
                 y=y,
                 sr=sr
@@ -43,7 +39,6 @@ class AudioProcessor:
                 float(tempo)
             ])
 
-            # Spectral centroid
             spectral = np.array([
                 np.mean(
                     librosa.feature.spectral_centroid(
@@ -53,7 +48,6 @@ class AudioProcessor:
                 )
             ])
 
-            # Combine features
             features = np.concatenate(
                 (
                     mfcc,
